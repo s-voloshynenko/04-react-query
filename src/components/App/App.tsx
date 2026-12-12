@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ComponentType } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import ReactPaginateModule from 'react-paginate';
 import type { ReactPaginateProps } from 'react-paginate';
 import toast, { Toaster } from 'react-hot-toast';
@@ -32,10 +32,7 @@ export default function App() {
     queryKey: ['movies', query, page],
     queryFn: () => fetchMovies({ query, page }),
     enabled: query !== '',
-    // keep the current page on screen while the next one loads,
-    // but not across different search queries
-    placeholderData: (previousData, previousQuery) =>
-      previousQuery?.queryKey[1] === query ? previousData : undefined,
+    placeholderData: keepPreviousData,
   });
 
   const movies = data?.results ?? [];
